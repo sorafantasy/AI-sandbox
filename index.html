@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Sandbox 安全沙盒系統</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="系統導覽">
+        <div class="brand">
+          <div class="brand-mark">AS</div>
+          <div>
+            <p class="eyebrow">AI Sandbox</p>
+            <h1>安全沙盒系統</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a class="nav-item active" href="#workspace">執行工作區</a>
+          <a class="nav-item" href="#monitor">狀態監測</a>
+          <a class="nav-item" href="#history">任務紀錄</a>
+          <a class="nav-item" href="#api">API 串接</a>
+        </nav>
+
+        <section class="sidebar-panel">
+          <p class="panel-label">安全策略</p>
+          <ul class="policy-list">
+            <li>容器隔離</li>
+            <li>CPU / 記憶體限制</li>
+            <li>執行逾時控制</li>
+            <li>系統呼叫限制</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Frontend Demo</p>
+            <h2>程式碼執行與監控介面</h2>
+          </div>
+          <div class="topbar-actions">
+            <span id="connectionBadge" class="status-pill online">Mock API 已連線</span>
+            <button id="resetBtn" class="ghost-button" type="button">重置</button>
+          </div>
+        </header>
+
+        <section id="workspace" class="workspace-grid" aria-label="沙盒執行工作區">
+          <section class="editor-panel">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Code Editor</p>
+                <h3>代碼編輯器</h3>
+              </div>
+              <div class="control-row">
+                <label class="field-label" for="languageSelect">語言</label>
+                <select id="languageSelect">
+                  <option value="python">Python</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="c">C</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="editor-toolbar">
+              <button id="runBtn" class="primary-button" type="button">執行</button>
+              <button id="stopBtn" class="danger-button" type="button" disabled>停止</button>
+  
+              <select id="sampleSelect" class="ghost-button" style="cursor: pointer; min-width: 180px;">
+                </select>
+            </div>
+
+            <div class="code-wrap">
+              <div class="line-numbers" id="lineNumbers" aria-hidden="true">1</div>
+              <textarea id="codeInput" spellcheck="false" aria-label="程式碼編輯器">print("Hello AI Sandbox")
+for i in range(3):
+    print("safe execution", i)</textarea>
+            </div>
+          </section>
+
+          <section class="terminal-panel">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Web Terminal</p>
+                <h3>終端輸出</h3>
+              </div>
+              <span id="jobBadge" class="status-pill idle">Idle</span>
+            </div>
+            <pre id="terminalOutput" class="terminal-output" aria-live="polite">$ ready
+等待使用者送出程式碼...</pre>
+          </section>
+        </section>
+
+        <section id="monitor" class="monitor-section" aria-label="系統狀態監測">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">System Monitor</p>
+              <h3>系統狀態監測看板</h3>
+            </div>
+            <span id="lastUpdated">尚未執行</span>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <p>CPU 使用率</p>
+              <strong id="cpuValue">0%</strong>
+              <div class="meter"><span id="cpuMeter"></span></div>
+            </article>
+            <article class="metric-card">
+              <p>記憶體</p>
+              <strong id="memoryValue">0 MB</strong>
+              <div class="meter"><span id="memoryMeter"></span></div>
+            </article>
+            <article class="metric-card">
+              <p>執行時間</p>
+              <strong id="timeValue">0.0s</strong>
+              <div class="meter"><span id="timeMeter"></span></div>
+            </article>
+            <article class="metric-card">
+              <p>安全事件</p>
+              <strong id="securityValue">0</strong>
+              <div class="meter danger"><span id="securityMeter"></span></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="history" class="history-section" aria-label="任務紀錄">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Job History</p>
+              <h3>任務紀錄</h3>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>任務 ID</th>
+                  <th>語言</th>
+                  <th>狀態</th>
+                  <th>耗時</th>
+                  <th>CPU</th>
+                  <th>記憶體</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody">
+                <tr>
+                  <td colspan="6" class="empty-row">尚無任務紀錄</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="api" class="api-section" aria-label="API 串接規格">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Integration</p>
+              <h3>後端 API 串接規格</h3>
+            </div>
+          </div>
+          <div class="api-grid">
+            <code>POST /api/run</code>
+            <code>GET /api/jobs/:id</code>
+            <code>GET /api/jobs/:id/logs</code>
+            <code>GET /api/system/status</code>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
